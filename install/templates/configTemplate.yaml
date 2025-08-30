@@ -1,0 +1,27 @@
+# generic settings
+k8s: false
+enableKubeDigStateAgent: true
+{{- if .SecureContainers }}
+# overall container settings
+enableKubeDigPolicy: true
+visibility: {{.KubeDigVisibility}}
+criSocket: unix:///var/run/docker.sock
+defaultFilePosture: {{.KubeDigFilePosture}}
+defaultNetworkPosture: {{.KubeDigNetworkPosture}}
+defaultCapabilitiesPosture: {{.KubeDigCapPosture}}
+{{- else }}
+# overall container settings
+enableKubeDigPolicy: false
+visibility: "none"
+{{- end }}
+# overall host settings
+enableKubeDigHostPolicy: true
+hostVisibility: {{.KubeDigHostVisibility}}
+hostDefaultFilePosture: {{.KubeDigHostFilePosture}}
+hostDefaultNetworkPosture: {{.KubeDigHostNetworkPosture}}
+hostDefaultCapabilitiesPosture: {{.KubeDigHostCapPosture}}
+
+# alert throttling config
+alertThrottling: {{.KubeDigAlertThrottling}}
+maxAlertPerSec: {{.KubeDigMaxAlertsPerSec}}
+throttleSec: {{.KubeDigThrottleSec}}
